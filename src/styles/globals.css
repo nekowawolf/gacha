@@ -4,27 +4,36 @@
 
 :root {
   color-scheme: dark;
-  --background: #0b101b;
-  --surface: #111927;
-  --elevated: #172132;
+  /* Match the shared Tier List surface, text, and divider palette. */
+  --background: #111827;
+  --surface: #1a2540;
+  --elevated: #161e34d7;
   --foreground: #f9fafb;
   --secondary: #d1d5db;
   --muted: #9ca3af;
-  --line: #253147;
-  --accent: var(--color-blue-400);
+  --line: rgba(255, 255, 255, 0.1);
+  --scrollbar-color: #3d4f6f;
+  --accent: #60a5fa;
+  --hover: rgba(255, 255, 255, 0.05);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --scrollbar-thumb-rgb: 255, 255, 255;
 }
 
 /* Keep the original theme preference key/class for existing visitors. */
 .darkmode {
   color-scheme: light;
-  --background: #f4f7fc;
+  --background: #f3f4f6;
   --surface: #ffffff;
-  --elevated: #edf2fa;
+  --elevated: rgba(17, 21, 40, 0.05);
   --foreground: #111827;
   --secondary: #6b7280;
-  --muted: #63738a;
-  --line: #dce4f0;
-  --accent: var(--color-blue-600);
+  --muted: #9ca3af;
+  --line: rgba(0, 0, 0, 0.1);
+  --scrollbar-color: #959090;
+  --accent: #2563eb;
+  --hover: #f9fafb;
+  --overlay: rgba(0, 0, 0, 0.4);
+  --scrollbar-thumb-rgb: 17, 24, 39;
 }
 
 @theme inline {
@@ -37,6 +46,8 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-hover: var(--hover);
+  --color-overlay: var(--overlay);
 }
 
 @layer base {
@@ -45,9 +56,9 @@
   button, a, input, summary { -webkit-tap-highlight-color: transparent; }
   button:not(:disabled), summary { @apply cursor-pointer; }
   button:disabled { @apply cursor-not-allowed; }
-  :focus-visible { @apply outline-2 outline-offset-4 outline-blue-400; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   ::selection { @apply bg-blue-500/30 text-foreground; }
-  * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-color) transparent; }
 }
 
 /* Apply the theme in one paint, including controls and pseudo-elements. */

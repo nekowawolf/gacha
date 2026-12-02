@@ -115,9 +115,6 @@ export default function GachaArea() {
         <span className="hidden text-[10px] tracking-wider text-muted sm:block">RANDOM SELECTION</span>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#1b397144,transparent_65%)] light:bg-[radial-gradient(ellipse_at_50%_35%,#93c5fd33,transparent_65%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#6682b51c_1px,transparent_1px)] bg-size-[22px_22px] [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]" />
-
       <div className="relative flex min-h-[540px] flex-1 flex-col items-center justify-center px-5 py-8 sm:min-h-[580px] sm:px-8">
         <AnimatePresence mode="wait">
           {(phase === "idle" || phase === "shuffling") ? (
@@ -126,7 +123,7 @@ export default function GachaArea() {
               <DrawDeck shuffling={phase === "shuffling"} />
               <h3 role={phase === "shuffling" ? "status" : undefined} className="text-center text-2xl font-semibold tracking-tight sm:text-[27px]">{phase === "shuffling" ? "Shuffling your next combination" : "Generate a combination"}</h3>
               <p className="mt-2 max-w-sm text-center text-xs leading-6 text-secondary">{phase === "shuffling" ? "Mixing the deck. Your next combination is on its way." : "Draw one random option from each active category."}</p>
-              <motion.button tabIndex={0} whileHover={!reduced && !busy ? { scale: 1.025 } : undefined} whileTap={!reduced ? { scale: 0.97 } : undefined} onClick={pull} disabled={busy} className="group mt-6 flex min-w-[215px] items-center justify-center gap-3 rounded-xl border border-blue-400/40 bg-linear-to-b from-blue-500 to-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_4px_24px_#2563eb40,inset_0_1px_0_#ffffff30] transition hover:from-blue-400 hover:to-blue-500 disabled:opacity-45">
+              <motion.button tabIndex={0} whileHover={!reduced && !busy ? { scale: 1.025 } : undefined} whileTap={!reduced ? { scale: 0.97 } : undefined} onClick={pull} disabled={busy} className="group mt-6 flex min-h-10 min-w-[215px] items-center justify-center gap-3 rounded-lg border border-blue-500 bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-sm shadow-blue-950/15 transition-colors hover:bg-blue-500 disabled:opacity-45">
                 <FiShuffle size={17} className={busy ? "motion-safe:animate-pulse" : ""} />{busy ? "Shuffling..." : "Start Gacha"}<FiArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </motion.button>
               {phase === "shuffling" && <button onClick={skip} className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-secondary hover:bg-elevated hover:text-foreground"><FiSkipForward size={14} />Skip animation</button>}
